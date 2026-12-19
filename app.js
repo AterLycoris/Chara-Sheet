@@ -165,14 +165,14 @@ function renderEdit(id) {
       <table>${text("身長","height")}${text("体重","weight")}${text("出身","birthplace")}${text("居住地","residence")}</table>
     </div>
     <h2>能力値</h2>
-    <table><tr>${ABILITIES.map(a => `<th class="num">${a}</th>`).join("")}</tr>
-      <tr>${ABILITIES.map(a => `<td class="num"><input type="number" data-ability="${a}" value="${c.abilities[a]}"></td>`).join("")}</tr></table>
+    <table>${[0, 4].map(off => `<tr>${ABILITIES.slice(off, off + 4).map(a =>
+      `<th class="num">${a}</th><td class="num"><input type="number" data-ability="${a}" value="${c.abilities[a]}"></td>`).join("")}</tr>`).join("")}</table>
     <table>
-      <tr><th>SAN</th><td class="num">${d.san}</td><th>現在SAN</th><td class="num"><input type="number" data-field="san" value="${esc(c.san)}"></td>
-          <th>アイデア</th><td class="num">${d.idea}</td><th>幸運</th><td class="num">${d.luck}</td><th>知識</th><td class="num">${d.knowledge}</td></tr>
-      <tr><th>耐久力</th><td class="num">${d.hp}</td><th>現在HP</th><td class="num"><input type="number" data-field="hp" value="${esc(c.hp)}"></td>
-          <th>MP</th><td class="num">${d.mp}</td><th>現在MP</th><td class="num"><input type="number" data-field="mp" value="${esc(c.mp)}"></td>
-          <th>DB</th><td class="num">${d.db}</td></tr>
+      <tr><th>SAN</th><td class="num">${d.san}</td><th>現在SAN</th><td class="num"><input type="number" data-field="san" value="${esc(c.san)}"></td></tr>
+      <tr><th>耐久力</th><td class="num">${d.hp}</td><th>現在HP</th><td class="num"><input type="number" data-field="hp" value="${esc(c.hp)}"></td></tr>
+      <tr><th>MP</th><td class="num">${d.mp}</td><th>現在MP</th><td class="num"><input type="number" data-field="mp" value="${esc(c.mp)}"></td></tr>
+      <tr><th>アイデア</th><td class="num">${d.idea}</td><th>幸運</th><td class="num">${d.luck}</td></tr>
+      <tr><th>知識</th><td class="num">${d.knowledge}</td><th>DB</th><td class="num">${d.db}</td></tr>
     </table>
     <h2>技能</h2>
     <p>職業技能ポイント ${occUsed} / ${d.occPoints}　趣味技能ポイント ${hobbyUsed} / ${d.hobbyPoints}　その他 ${otherUsed}</p>
