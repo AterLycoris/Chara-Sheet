@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>キャラシート保管場</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>キャラシート保管場</h1>
+<div id="app"></div>
+<p class="note">データはブラウザ内の SQLite に保存されます。秘匿情報もサーバーには送られません。端末を変えるときは書き出し／読み込み（.sqliteファイル）を使ってください。</p>
+<!-- SQLite (sql.js / WebAssembly) 本体 -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+<script src="db.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
